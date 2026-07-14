@@ -187,4 +187,4 @@ def health():
     return jsonify({'status': 'ok'})
 
 if __name__ == '__main__':
-    app.run(debug=False, host='127.0.0.1', port=5000, use_reloader=False)
+    app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), use_reloader=False)
