@@ -2,13 +2,17 @@ from flask import Flask, request, jsonify
 import requests
 from groq import Groq
 from flask_cors import CORS
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
-RAPIDAPI_KEY = "1f4b64dad3msh011fe9e9f5457b6p16829fjsn67ef1db9b926"
-RAPIDAPI_HOST = "instagram-scraper-20251.p.rapidapi.com"
-GROQ_API_KEY = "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"
+RAPIDAPI_KEY = os.getenv("RAPIDAPI_KEY")
+RAPIDAPI_HOST = os.getenv("RAPIDAPI_HOST")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 groq_client = Groq(api_key=GROQ_API_KEY)
 
 # ── Layer 1: Post content analysis (RAG + LLM) ──────────────────────────────
@@ -65,7 +69,7 @@ def analyse_url():
         url_id = base64.urlsafe_b64encode(url.encode()).decode().strip("=")
 
         headers = {
-            "x-apikey": "12d3eb99e0da55588e6b2beda2aa4c61dc8efeebd9c1efa4df513c2a229f10d7"
+            "x-apikey": os.getenv("VIRUSTOTAL_KEY")
         }
 
         response = requests.get(
