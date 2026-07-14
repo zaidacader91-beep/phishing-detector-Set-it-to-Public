@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Phishing Detector",
+  "version": "1.0",
+  "description": "Detects phishing and social engineering attacks on Instagram",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Instagram Phishing Detector"
+  }
+}

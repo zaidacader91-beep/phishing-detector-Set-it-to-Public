@@ -1,0 +1,36 @@
+.phishing-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.phishing-badge-pending {
+  background-color: #808080;
+  color: white;
+}
+
+.phishing-badge-safe {
+  background-color: #00c853;
+  color: white;
+}
+
+.phishing-badge-suspicious {
+  background-color: #ffab00;
+  color: white;
+}
+
+.phishing-badge-phishing {
+  background-color: #d50000;
+  color: white;
+}
+
+.phishing-badge-error {
+  background-color: #757575;
+  color: white;
+}
